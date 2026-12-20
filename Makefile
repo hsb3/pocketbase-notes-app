@@ -32,7 +32,7 @@ RAILWAY_RUN  = RAILWAY_ENV=$(RAILWAY_ENV) ./deploy/railway/run.sh
 
 .DEFAULT_GOAL := help
 
-.PHONY: help env app start start-full check-services smoke e2e test-api-contained test-browser-contained load-test up up-full dev-cert down down-full logs health seed dev dev-solo install codegen lint build clean \
+.PHONY: help env app start start-full check-services smoke e2e test-api-contained test-browser-contained load-test up up-full dev-cert down down-full logs health seed dev dev-solo install codegen lint build check clean \
 	stack-build stack-up stack-seed stack-check stack-down stack-destroy stack-logs \
 	railway-check-backups railway-verify-restore railway-configure railway-backup \
 	railway-verify-app railway-verify-signup railway-verify-email
@@ -162,6 +162,14 @@ lint: ## lint with Biome
 	bun run lint
 
 build: ## type-check + production build
+	bun run build
+
+check: ## every static check CI runs, in CI's order (CI also runs `bun audit`)
+	bun test scripts/local-target.test.ts
+	bun run lint
+	bun run knip
+	python3 scripts/ai-context.py check
+	bunx tsc -p scripts/tsconfig.json
 	bun run build
 
 clean: ## remove build output and installed deps (keeps pb/data)
