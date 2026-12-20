@@ -5,6 +5,6 @@ human_view: linear
 linear_team: RND
 linear_project: pocketbase-notes-app
 design: spec-kit
-implementation: markdown  # each spec's tasks.md, written by Spec Kit
+implementation: spec-kit  # each spec's tasks.md
 intake: github-issues
 makefile: yes
