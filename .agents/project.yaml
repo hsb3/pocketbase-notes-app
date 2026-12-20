@@ -1,0 +1,10 @@
+# Project choices for the baseline standard. Read by the auditor:
+# python3 ~/Developer/_god/workspaces/dev-standards/project-baseline/audit.py .
+kind: product
+human_view: linear
+linear_team: RND
+linear_project: pocketbase-notes-app
+design: spec-kit
+implementation: markdown  # each spec's tasks.md, written by Spec Kit
+intake: github-issues
+makefile: yes
